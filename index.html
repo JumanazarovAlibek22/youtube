@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TubeHub | Video Platforma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="logo" onclick="showPage('home')">TubeHub</div>
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Qidirish...">
+        <button onclick="searchVideos()">🔍</button>
+    </div>
+    <div class="nav-buttons">
+        <button onclick="showUploadModal()">📤</button>
+        <div class="user-avatar" id="userAvatar" onclick="showAuthModal()"></div>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="sidebar">
+        <div class="sidebar-item active" onclick="showPage('home')">
+            <span>🏠</span> <span>Bosh sahifa</span>
+        </div>
+        <div class="sidebar-item" onclick="showPage('trending')">
+            <span>🔥</span> <span>Trending</span>
+        </div>
+        <div class="sidebar-item" onclick="showPage('subscriptions')">
+            <span>📺</span> <span>Obunalar</span>
+        </div>
+        <div class="sidebar-item" onclick="showPage('library')">
+            <span>📚</span> <span>Kutubxona</span>
+        </div>
+        <div class="sidebar-item" onclick="showMyChannel()">
+            <span>👤</span> <span>Mening kanalim</span>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <div id="homeVideos" class="video-grid"></div>
+        </div>
+
+        <!-- Trending Page -->
+        <div id="trendingPage" class="page">
+            <h2 style="margin-bottom: 20px;">🔥 Trending videolar</h2>
+            <div id="trendingVideos" class="video-grid"></div>
+        </div>
+
+        <!-- Subscriptions Page -->
+        <div id="subscriptionsPage" class="page">
+            <h2 style="margin-bottom: 20px;">📺 Obunalar</h2>
+            <div id="subscriptionsVideos" class="video-grid"></div>
+        </div>
+
+        <!-- Library Page -->
+        <div id="libraryPage" class="page">
+            <h2 style="margin-bottom: 20px;">📚 Kutubxona</h2>
+            <div id="likedVideos" class="video-grid"></div>
+        </div>
+
+        <!-- My Channel Page -->
+        <div id="channelPage" class="page">
+            <div id="channelInfo"></div>
+            <div id="channelVideos" class="video-grid"></div>
+        </div>
+
+        <!-- Watch Page -->
+        <div id="watchPage" class="page">
+            <div id="watchContainer"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal">
+    <div class="modal-content">
+        <h2>👋 Kirish</h2>
+        <input type="text" id="authName" placeholder="Ismingiz">
+        <input type="text" id="authChannel" placeholder="Kanal nomi (ixtiyoriy)">
+        <button onclick="login()">Kirish / Ro'yxatdan o'tish</button>
+    </div>
+</div>
+
+<!-- Upload Modal -->
+<div id="uploadModal" class="modal">
+    <div class="modal-content">
+        <h2>📤 Video yuklash</h2>
+        <input type="text" id="videoTitle" placeholder="Video nomi">
+        <textarea id="videoDesc" placeholder="Video tavsifi" rows="3"></textarea>
+        <input type="text" id="videoUrl" placeholder="YouTube video ID yoki link">
+        <select id="videoCategory">
+            <option value="Tutorial">Tutorial</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Music">Music</option>
+            <option value="Gaming">Gaming</option>
+        </select>
+        <button onclick="uploadVideo()">Yuklash</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
